@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target
+
+# macOS
+.DS_Store
+
+# Local config
+/config.toml
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp

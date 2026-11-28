@@ -1,0 +1,43 @@
+# code-archive-util 設定ファイルの例
+#
+# 既定パス: $HOME/.config/code-archive-util/config.toml
+# 別の場所を使う場合: code-archive-util --config <PATH> ...
+#
+# ここに記載がない項目は組み込み定義がそのまま使われます。
+
+# 無効化する削除ルール（組み込みルールの表記で指定）
+# 表記: 名前一致 "target" / 接尾辞 "*.pyc" / 接頭辞 ".env.*"
+disable = ["htmlcov"]
+
+# 既定で無効のルールを有効化する（--include-optional と同等を恒常化）
+# 対象: build, dist, node_modules, .venv, venv, bin, obj, export
+enable = []
+
+# 追加の削除ルール
+# category: Java, Python, NodeJs, Rust, Terraform, Godot, Test, General
+# ecosystem: 任意。指定するとそのプロジェクト種別の中でのみ有効
+# name / suffix / prefix のいずれか1つを指定
+# 追加の保護対象（完全一致）。組み込みの保護は緩和できません。
+# ※ トップレベルのキーは [[rules]] などのテーブルより前に書いてください。
+protect = ["secrets"]
+
+[[rules]]
+category = "General"
+suffix = ".tmp"
+
+[[rules]]
+category = "NodeJs"
+ecosystem = "NodeJs"
+name = ".cache"
+
+# コーディングエージェントの一時ファイル（scan / clean の --agents で有効）
+# 同名の組み込みエージェントは上書きされます。
+# ~/ はホームディレクトリに展開されます。
+# 会話履歴や設定（例: ~/.claude/projects）は含めないでください。
+[[agents]]
+name = "IBM Bob"
+paths = ["~/.bob/logs"]
+
+[[agents]]
+name = "My Agent"
+paths = ["~/.my-agent/cache"]
